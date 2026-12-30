@@ -1,5 +1,7 @@
 # Chernóbil por dentro
 
+**[Abrir la web](https://pushkin504.github.io/chernobil-por-dentro/)**
+
 Recorrido 3D por la Unidad 4: el edificio intacto, la explosión, las ruinas y el corio. No necesita instalación: abre `index.html`. Las fotos se cargan de Wikimedia Commons y necesitan conexión.
 
 | Archivo | Contenido |
