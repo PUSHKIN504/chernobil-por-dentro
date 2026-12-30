@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chernóbil por dentro</title>
+<meta name="description" content="Recorrido en 3D por la Unidad 4 de Chernóbil: el edificio, la explosión y el lugar donde quedó el combustible fundido.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div id="rotulos"></div>
+<div class="marco">
+  <span id="reloj"></span>
+  <nav aria-label="Apartados"><a href="index.html" aria-current="page">Recorrido</a><a href="#explorar" data-explorar>Explorar</a><a href="juego.html">A los mandos</a><a href="laboratorio.html">Laboratorio</a></nav>
+</div>
+<div class="nivel" aria-hidden="true"><div class="regla"><i id="aguja"></i></div><p><b id="cota"></b> m</p></div>
+<div id="medidores"><p><span>Potencia</span><b id="mP"></b> MW</p><p><span>Reactividad</span><b id="mR"></b> β</p><p><span>Barras dentro</span><b id="mB"></b> m</p></div>
+
+<main>
+  <section class="escena" id="inicio"><div class="texto portada"><h1>Chernóbil por&nbsp;dentro</h1><p>Entra en la Unidad 4, mira cómo se destruye y baja hasta el lugar donde se detuvo el combustible fundido.</p><p class="baja">Desliza para entrar</p></div></section>
+  <section class="escena" id="final"><div class="texto"><h2>Ahora, recórrelo tú</h2><p>Gira el edificio, muévelo de 1986 a hoy, corta por donde quieras y acércate a cada sala.</p><p><button type="button" class="grande" data-explorar>Explorar en 3D</button> <a class="grande sec" href="juego.html">Ponte a los mandos</a></p><p>¿Y si no hubieran pulsado AZ-5? <a href="laboratorio.html">Pruébalo en el laboratorio</a>, con el modelo físico y los registros.</p>
+    <details><summary>Qué es real y qué es aproximado</summary><p>El edificio está medido sobre las secciones publicadas por la GRS, con el nombre y el número de sala que da el instituto ruso IBRAE. También salen de fuentes publicadas el recorrido de la lava, las toneladas de uranio y la posición de la tapa. Son aproximados el trazado fino de las tuberías, el mobiliario, la posición exacta de cada turbina a lo largo de la nave, el interior del bloque САОР, los escombros y la trayectoria de la explosión.</p><p>Fuentes: <a href="https://www.grs.de/sites/default/files/2024-03/GRS_121_eng_0.pdf">informe GRS-121</a> (secciones y plano de la central), <a href="http://www.ibrae.ac.ru/contents/201/">IBRAE</a> (nombres y números de sala), <a href="https://carlwillis.wordpress.com/2011/08/08/inside-chernobyl-nuclear-power-plant-2011-part-i-unit-3-and-v-block/">Carl Willis</a> (plano de la planta +10, con la sala de control), <a href="http://atomas.ru/rbmk/">atomas.ru</a> (equipos), <a href="https://tesec-int.org/chernobyl/Radioactive%20waste%20in%20the%20Sarcophagus.htm">TESEC</a> (uranio por sala), Wikipedia sobre la <a href="https://en.wikipedia.org/wiki/Elephant%27s_Foot_(Chernobyl)">Pata de Elefante</a>, el <a href="https://en.wikipedia.org/wiki/Corium_(nuclear_reactor)">corio</a>, el <a href="https://en.wikipedia.org/wiki/Chernobyl_Nuclear_Power_Plant_sarcophagus">sarcófago</a> y el <a href="https://en.wikipedia.org/wiki/Chernobyl_New_Safe_Confinement">arco</a>, y <a href="https://www.nrc.gov/docs/ML2020/ML20202G309.pdf">NRC</a> (foso del reactor). Las fotos se cargan desde Wikimedia Commons.</p></details></div></section>
+</main>
+
+<div class="libreUI">
+  <div id="ficha" hidden></div>
+  <details id="equipos"><summary>Equipos y salas <i id="nEq"></i></summary><div id="listaEq"></div></details>
+  <div class="mandos"><div id="estados" role="group" aria-label="Momento"></div><button type="button" id="planta" aria-pressed="false">En planta</button><label><span id="corteT">Corte</span> <input id="corteS" type="range" min="-66" max="130" step=".5" value="0"></label><button type="button" id="dia" aria-pressed="false">De día</button><button type="button" id="verExplosion">Ver la explosión</button><button type="button" id="salir">Volver al recorrido</button></div>
+</div>
+<dialog id="visor"><img alt=""><p></p><button type="button">Cerrar</button></dialog>
+<p class="aviso3d">Tu navegador no puede mostrar gráficos 3D. Puedes leer el recorrido y usar el <a href="laboratorio.html">laboratorio</a>.</p>
+<script src="js/experiencia.js"></script>
+</body>
+</html>

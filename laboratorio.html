@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio: Chernóbil por dentro</title>
+<meta name="description" content="Reconstrucción interactiva del accidente de la Unidad 4 de Chernóbil: registros, física y un modelo del núcleo.">
+<link rel="stylesheet" href="css/laboratorio.css">
+</head>
+<body>
+<header class="cab">
+  <div class="ancho">
+    <div class="menu"><a href="index.html">Recorrido</a><a href="index.html#explorar">Explorar</a><a href="juego.html">A los mandos</a><a href="laboratorio.html" aria-current="page">Laboratorio</a></div>
+    <h1>Laboratorio</h1>
+    <p class="entrada">El 26 de abril de 1986, a las 01:23:40, un operador pulsó el botón que debía apagar el reactor. Tres segundos después saltaron las alarmas de exceso de potencia. Aquí puedes repetir los cálculos que explican por qué.</p>
+    <nav aria-label="Capítulos">
+      <a href="#xenon">El día anterior</a><a href="#agua">El agua</a><a href="#barra">La barra</a><a href="#simulador">El simulador</a><a href="#registro">Los registros</a><a href="#limites">Dudas y fuentes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="xenon" class="ancho">
+  <h2>El día anterior: el reactor se envenena</h2>
+  <div class="prosa">
+    <p>Al fisionarse, el uranio produce yodo-135, que en unas horas se convierte en <strong>xenón-135</strong>, un gran absorbente de neutrones. A plena potencia, los propios neutrones lo destruyen. Si bajas la potencia, el yodo sigue produciendo xenón, pero ya casi nada lo elimina.</p>
+    <p>La prueba se retrasó unas nueve horas a petición de la red eléctrica, con el reactor a media potencia. Para compensar el xenón había que extraer barras de control. Las barras que quedan disponibles dentro se resumen en el <strong>ORM</strong>, el margen operativo de reactividad.</p>
+  </div>
+  <figure><figcaption><b>Potencia térmica</b> <span>MW · diario de operación</span></figcaption><div id="g-pot"></div></figure>
+  <figure><figcaption><b>Reactividad que resta el xenón</b> <span>β · calculada aquí a partir de la potencia</span></figcaption><div id="g-xe"></div></figure>
+  <figure><figcaption><b>Margen operativo (ORM)</b> <span>barras equivalentes · el límite de parada era 15</span></figcaption><div id="g-orm"></div></figure>
+  <p class="clave">Nuestro cálculo solo conoce la potencia, y aun así sitúa el máximo de xenón en la mañana del día 25. Es entonces cuando la central registró su ORM más bajo de la jornada: 13,2 barras a las 07:10.</p>
+  <details><summary>Ver las ecuaciones</summary>
+    <pre>dI/dt = γI·Σf·φ − λI·I
+dX/dt = γX·Σf·φ + λI·I − λX·X − σX·φ·X
+
+γI = 0,0639     λI = 2,87·10⁻⁵ s⁻¹  (semivida 6,7 h)
+γX = 0,0024     λX = 2,09·10⁻⁵ s⁻¹  (semivida 9,2 h)
+σX·φ a plena potencia = 6,0·10⁻⁵ s⁻¹  (supuesto)
+Xenón de equilibrio a plena potencia = −2700 pcm  (supuesto)</pre>
+    <p><b>β</b> es la fracción de neutrones que nace con retraso. Con una reactividad por debajo de 1 β, esos neutrones lentos marcan el ritmo y hay tiempo para reaccionar. Por encima de 1 β, la potencia se multiplica en fracciones de segundo. Usamos β = 0,0048, es decir, 480 pcm.</p>
+  </details>
+</section>
+
+<section id="agua" class="banda"><div class="ancho">
+  <h2>El agua: por qué 200 MW era peor que 3200</h2>
+  <div class="prosa"><p>En un RBMK, el agua roba neutrones y el grafito los modera. Si el agua hierve, roba menos y la potencia sube: es el <strong>coeficiente de vacío positivo</strong>. Lo importante no es solo cuánto vapor hay, sino cuánto aparece si algo cambia un poco. Mueve los controles y compáralo.</p></div>
+  <div class="dos">
+    <div>
+      <div class="botones" id="agua-pre"></div>
+      <div id="agua-ctl" class="ctl"></div>
+      <div id="agua-calc" class="calculo" aria-live="polite"></div>
+    </div>
+    <figure><figcaption><b>Vapor en el canal según la potencia</b> <span>% del volumen a la salida, con el caudal elegido</span></figcaption><div id="g-vac"></div></figure>
+  </div>
+</div></section>
+
+<section id="barra" class="ancho">
+  <h2>La barra que primero aceleraba</h2>
+  <div class="prosa"><p>Cada barra lleva colgado un <strong>desplazador de grafito</strong> de 4,5 m. Con la barra fuera, el grafito queda centrado, con 1,25 m de agua por encima y por debajo. Al bajar, el grafito expulsa el agua del fondo <em>antes</em> de que el absorbente llegue allí. Durante unos segundos, la parte baja del núcleo gana reactividad.</p></div>
+  <div class="barra-g">
+    <div id="canal"></div>
+    <div>
+      <div id="barra-ctl" class="ctl"></div>
+      <div id="barra-calc" class="calculo" aria-live="polite"></div>
+      <figure><figcaption><b>Efecto total de insertar las barras</b> <span>pcm · sin contar el vapor</span></figcaption><div id="g-barra"></div></figure>
+    </div>
+  </div>
+  <p class="clave">Con el flujo repartido de forma normal, el absorbente que entra por arriba gana desde el principio. Con el xenón acumulado en el centro y arriba, casi toda la potencia está abajo, justo donde el grafito sustituye al agua.</p>
+</section>
+
+<section id="simulador" class="banda"><div class="ancho">
+  <h2>El simulador: ¿y si no se pulsa AZ-5?</h2>
+  <div class="prosa"><p>Este modelo divide el núcleo en 70 capas y resuelve a la vez los neutrones, el calor, el vapor y las barras. Empieza a las 01:23:04. Elige un escenario o cambia las condiciones.</p></div>
+  <div class="botones" id="sim-pre"></div>
+  <p id="sim-exp" class="explica"></p>
+  <div class="sim">
+    <div class="consola">
+      <div class="reloj"><span id="reloj">01:23:04</span><button id="play" type="button">Reproducir</button></div>
+      <input id="tiempo" type="range" min="0" max="1000" value="1000" aria-label="Instante de la simulación">
+      <dl id="lecturas"></dl>
+      <figure><figcaption><b>Dentro del núcleo</b> <span>arriba ↑ · abajo ↓</span></figcaption><canvas id="nucleo" width="300" height="300" role="img" aria-label="Perfil vertical de potencia, vapor y barras"></canvas>
+      <div class="leyenda"><span><i style="background:#e8692a"></i>Potencia</span><span><i style="background:#4a96ee"></i>Vapor</span><span><i style="background:#edf1ee"></i>Barras</span></div></figure>
+    </div>
+    <div>
+      <p id="veredicto" class="veredicto" aria-live="polite"></p>
+      <div class="botones" id="sim-zoom"></div>
+      <figure><figcaption><b>Potencia térmica</b> <span>MW · escala logarítmica</span></figcaption><div id="g-simP"></div></figure>
+      <figure><figcaption><b>Qué empuja y qué frena</b> <span>reactividad en β · por encima de 1 β, sin control</span></figcaption><div id="g-simR"></div></figure>
+    </div>
+  </div>
+  <div id="sim-ctl" class="ctl columnas"></div>
+  <p class="aviso">El caso histórico está <strong>calibrado</strong>: elegimos varios parámetros para que se parezca a los datos publicados. Que coincida demuestra que el mecanismo es suficiente, no que ocurriera exactamente así. En cuanto el combustible se daña, el modelo deja de ser válido y se detiene.</p>
+</div></section>
+
+<section id="registro" class="ancho">
+  <h2>Leer los registros</h2>
+  <div class="prosa">
+    <p><strong>SKALA</strong> era el ordenador de la central. <strong>DREG</strong>, uno de sus programas, guardaba señales cada 2–4 segundos y con prioridad baja. No registraba ni la reactividad ni el caudal de cada canal. Por eso los últimos segundos se conocen combinando datos con cálculos.</p>
+  </div>
+  <div class="botones" id="reg-fil"></div>
+  <div class="tabla"><table><thead><tr><th>Hora</th><th>Qué dice</th><th>Cómo leerlo</th><th>Origen</th></tr></thead><tbody id="reg"></tbody></table></div>
+</section>
+
+<section id="limites" class="banda"><div class="ancho">
+  <h2>Lo que sigue en duda</h2>
+  <div class="prosa">
+    <h3>¿AZ-5 fue la causa o llegó tarde?</h3>
+    <p>Diátlov sostiene que todo iba con calma y que el botón causó la explosión. Otros autores creen que el agua ya hervía en la parte baja y que AZ-5 solo añadió reactividad. Malko cita simulaciones más complejas según las cuales hacen falta ambos efectos. En nuestro modelo, sin AZ-5, el final depende de cuánto se calentaba el agua de entrada, un dato que no hemos podido verificar.</p>
+    <h3>¿Qué fue la segunda explosión?</h3>
+    <p>La hipótesis clásica habla de vapor y de gases inflamables. Otros autores proponen un segundo pico nuclear, equivalente a unas 200 toneladas de TNT. No hay consenso, y este modelo no llega hasta ahí.</p>
+    <h3>¿Qué simplifica este modelo?</h3>
+    <p>Trata el núcleo como una sola columna, así que no ve diferencias entre zonas de un reactor de 11,8 m de diámetro. Usa un solo grupo de energía de neutrones, un xenón fijo durante la simulación y un circuito de agua muy reducido. Sirve para entender, no para peritar.</p>
+  </div>
+  <h3>Parámetros del modelo</h3>
+  <div class="tabla"><table><thead><tr><th>Parámetro</th><th>Valor</th><th>De dónde sale</th></tr></thead><tbody id="params"></tbody></table></div>
+  <h3>Fuentes</h3>
+  <ul id="fuentes" class="fuentes"></ul>
+</div></section>
+</main>
+<footer class="ancho"><p>Proyecto divulgativo, primera versión. El código del modelo está en <code>js/fisica.js</code>.</p></footer>
+
+<script src="js/fisica.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/graficas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

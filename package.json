@@ -1,0 +1,26 @@
+{
+  "name": "chernobil-por-dentro",
+  "version": "1.0.0",
+  "description": "Reconstrucción interactiva del accidente de la Unidad 4. No necesita instalación: abre `index.html` en el navegador.",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "construir": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --outfile=js/experiencia.js && esbuild src/juego.js --bundle --minify --format=iife --target=es2022 --outfile=js/juego.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

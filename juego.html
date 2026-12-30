@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A los mandos: Chernóbil por dentro</title>
+<meta name="description" content="Toma los mandos de la Unidad 4 e intenta superar aquella noche sin destruir el reactor.">
+<link rel="stylesheet" href="css/juego.css">
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<nav class="menu" aria-label="Apartados"><a href="index.html">Recorrido</a><a href="index.html#explorar">Explorar</a><a href="juego.html" aria-current="page">A los mandos</a><a href="laboratorio.html">Laboratorio</a><button type="button" id="sonido" aria-pressed="true">Sonido</button></nav>
+
+<div id="arriba"><p id="hora"></p><ul id="metas"></ul></div>
+<div id="teletipo" aria-live="polite"></div>
+
+<section id="pupitre" aria-label="Pupitre de control">
+  <div id="lamparas"></div>
+  <div class="cuerpo">
+    <div class="bloque relojes" id="relojes"></div>
+    <div class="bloque barras"><h2>Barras de control</h2><div id="bancos"></div></div>
+    <div class="bloque ordenes">
+      <div class="fila"><h2>Potencia pedida</h2><div class="consigna"><button type="button" data-ref="-1" aria-label="Bajar potencia pedida">−</button><output id="ref"></output><button type="button" data-ref="1" aria-label="Subir potencia pedida">+</button></div></div>
+      <div class="fila"><h2>Bombas</h2><div class="grupo" id="bombas"></div></div>
+      <div class="fila"><button type="button" id="skala">Calcular margen</button><button type="button" id="prueba">Iniciar prueba</button></div>
+      <div class="az"><button type="button" id="az5"><span>АЗ-5</span></button><p>Parada de emergencia</p></div>
+    </div>
+    <div class="bloque papel"><h2>Registrador</h2><canvas id="papel" width="440" height="230" role="img" aria-label="Registro de potencia y margen"></canvas></div>
+  </div>
+</section>
+
+<div id="velo"><div id="carta"></div></div>
+<p class="aviso3d">Tu navegador no puede mostrar gráficos 3D. Puedes usar el <a href="laboratorio.html">laboratorio</a>.</p>
+<script src="js/juego.js"></script>
+</body>
+</html>
